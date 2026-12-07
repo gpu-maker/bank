@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LAST WITHDRAWAL</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game"></div>
+
+  <main id="menu" class="screen">
+    <div class="menu-card">
+      <div class="eyebrow">A LOW-POLY HEIST GAME</div>
+      <h1>LAST<br><span>WITHDRAWAL</span></h1>
+      <p>One score. One way out.</p>
+      <button id="start-button" class="primary">START HEIST</button>
+      <button id="settings-button" class="secondary">SETTINGS</button>
+      <div class="controls">
+        <b>CONTROLS</b>
+        <span>WASD MOVE · MOUSE LOOK · LMB FIRE · RMB AIM</span>
+        <span>SHIFT SPRINT · SPACE JUMP · E INTERACT · R RELOAD</span>
+        <span>F ENTER / EXIT CAR · ESC PAUSE / RELEASE MOUSE</span>
+      </div>
+    </div>
+  </main>
+
+  <section id="settings" class="screen hidden">
+    <div class="dialog">
+      <h2>SETTINGS</h2>
+      <label>Mouse sensitivity <input id="sensitivity" type="range" min="0.001" max="0.004" step="0.0001" value="0.0022"></label>
+      <label>Sound effects <input id="sound-toggle" type="checkbox" checked></label>
+      <button id="settings-back" class="primary">BACK</button>
+    </div>
+  </section>
+
+  <section id="pause" class="screen hidden">
+    <div class="dialog">
+      <div class="eyebrow">ACTION PAUSED</div>
+      <h2>TAKE A BREATH.</h2>
+      <button id="resume-button" class="primary">RESUME</button>
+      <button id="pause-restart-button" class="secondary">RESTART HEIST</button>
+    </div>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <div class="dialog">
+      <div class="eyebrow" id="end-eyebrow">MISSION COMPLETE</div>
+      <h2 id="end-title">CLEAN GETAWAY</h2>
+      <p id="end-copy"></p>
+      <button id="restart-button" class="primary">PLAY AGAIN</button>
+    </div>
+  </section>
+
+  <div id="hud" class="hidden">
+    <header class="topbar">
+      <div class="brand">LW <span> / LAST WITHDRAWAL</span></div>
+      <div id="wanted" class="wanted" aria-label="Wanted level"></div>
+    </header>
+
+    <div class="left-panel">
+      <div class="panel-title">CONDITION</div>
+      <div class="health-track"><div id="health-fill"></div></div>
+      <div class="stat-row"><span>HEALTH</span><b id="health-text">100</b></div>
+      <div class="stat-row"><span>TAKE</span><b id="cash-text">$0</b></div>
+      <div class="stat-row"><span>AMMO</span><b id="ammo-text">17 / 68</b></div>
+      <div class="weapon-label">GLOCK 17 <span>SEMI-AUTO</span></div>
+    </div>
+
+    <div class="objective">
+      <div class="panel-title">CURRENT OBJECTIVE</div>
+      <div id="objective-text">Get inside the bank.</div>
+      <div id="objective-sub">The front entrance is open.</div>
+    </div>
+
+    <div id="prompt" class="prompt hidden">E &nbsp; INTERACT</div>
+    <div id="crosshair" class="crosshair"><i></i><i></i><i></i><i></i></div>
+    <div id="notice" class="notice"></div>
+    <div id="reticle" class="reticle"></div>
+    <div id="vehicle-hud" class="vehicle-hud hidden">GETAWAY SEDAN <b id="speed">0</b> <span>KM/H</span></div>
+  </div>
+
+  <div id="loading" class="loading">BUILDING THE CITY<span>...</span></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
